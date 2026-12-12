@@ -43,7 +43,6 @@ fn sort_remaining_by_dist(instructions: List(String)) -> List(String) {
   |> list.sort(fn(x, y) { int.compare(y.1, x.1) })
   |> list.map(fn(x) { x.0 })
   |> list.prepend(first)
-  |> echo
 }
 
 fn traverse(instructions: List(String)) -> Int {
@@ -51,8 +50,7 @@ fn traverse(instructions: List(String)) -> Int {
     [] -> 0
     [_] -> 0
     [a, b] -> dist_to_next(a, b)
-    [a, b, ..rest] ->
-      dist_to_next(a, b) + traverse(sort_remaining_by_dist([b, ..rest]))
+    [a, b, ..rest] -> dist_to_next(a, b) + traverse([b, ..rest])
   }
 }
 
